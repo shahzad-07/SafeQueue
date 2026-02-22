@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SafeQueue Socket Test</title>
+  </head>
+  <body>
+    <h2>SafeQueue Live Events</h2>
+    <div id="log"></div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <script>
+      const socket = io("http://localhost:5000");
+
+      socket.on("connect", () => {
+        document.getElementById("log").innerHTML +=
+          "<p>Connected to server</p>";
+      });
+
+      socket.on("queueUpdated", (data) => {
+        document.getElementById("log").innerHTML +=
+          "<p>" + JSON.stringify(data) + "</p>";
+      });
+    </script>
+  </body>
+</html>
